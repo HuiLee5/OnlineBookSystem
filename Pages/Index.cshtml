@@ -1,0 +1,108 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-4 fw-bold text-primary">Welcome to OnlineBookStore</h1>
+    <p class="lead">Discover your next favorite book.</p>
+</div>
+
+<!-- Search Bar -->
+<div class="row justify-content-center mb-5">
+    <div class="col-md-6">
+        <form method="get" class="d-flex gap-2">
+            <input type="text" name="SearchQuery" class="form-control form-control-lg" placeholder="Search by title or author..." value="@Model.SearchQuery" />
+            <button type="submit" class="btn btn-primary btn-lg">Search</button>
+            @if (!string.IsNullOrEmpty(Model.SearchQuery))
+            {
+                <a asp-page="./Index" class="btn btn-outline-secondary btn-lg">Clear</a>
+            }
+        </form>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (Model.ErrorMessage != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @Model.ErrorMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<!-- Best Sellers Section -->
+@if (string.IsNullOrEmpty(Model.SearchQuery) && Model.BestSellers.Any())
+{
+    <div class="mb-5">
+        <h2 class="mb-4 text-warning"><i class="bi bi-star-fill"></i> Best Sellers</h2>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            @foreach (var book in Model.BestSellers)
+            {
+                <div class="col">
+                    <div class="card h-100 border-warning shadow-sm">
+                        <div class="card-body">
+                            <span class="badge bg-warning text-dark mb-2">Best Seller</span>
+                            <h5 class="card-title">@book.Title</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">by @book.Author</h6>
+                            <p class="card-text display-6 text-primary">$@book.Price</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-top-0">
+                            <form method="post" asp-page-handler="AddToCart" asp-route-id="@book.Id">
+                                <button type="submit" class="btn btn-warning w-100 fw-bold">Add to Cart</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+<!-- All Books Section -->
+<div>
+    <h2 class="mb-4">@(string.IsNullOrEmpty(Model.SearchQuery) ? "All Books" : "Search Results")</h2>
+    @if (!Model.Books.Any())
+    {
+        <p class="text-muted">No books found.</p>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-4 g-4">
+            @foreach (var book in Model.Books)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm hover-effect">
+                        <div class="card-body">
+                            <h5 class="card-title">@book.Title</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">by @book.Author</h6>
+                            <p class="card-text lead text-primary">$@book.Price</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-top-0">
+                            <form method="post" asp-page-handler="AddToCart" asp-route-id="@book.Id">
+                                <button type="submit" class="btn btn-outline-primary w-100">Add to Cart</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    .hover-effect {
+        transition: transform 0.2s;
+    }
+    .hover-effect:hover {
+        transform: translateY(-5px);
+    }
+</style>

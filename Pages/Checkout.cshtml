@@ -1,0 +1,53 @@
+@page
+@model CheckoutModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<h1 class="mb-4">Checkout</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">Full Name</label>
+                <input asp-for="Name" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Address" class="form-label">Shipping Address</label>
+                <textarea asp-for="Address" class="form-control" rows="3" required></textarea>
+            </div>
+            <div class="mb-3">
+                <label asp-for="PromoCode" class="form-label">Promo Code (Optional)</label>
+                <input asp-for="PromoCode" class="form-control" placeholder="Try SAVE10" />
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-lg w-100">Confirm Order</button>
+        </form>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                Order Summary
+            </div>
+            <div class="card-body">
+                <p class="d-flex justify-content-between">
+                    <span>Subtotal:</span>
+                    <span>$@Model.Total</span>
+                </p>
+                @if (Model.Discount > 0)
+                {
+                    <p class="d-flex justify-content-between text-success">
+                        <span>Discount:</span>
+                        <span>-$@Model.Discount</span>
+                    </p>
+                }
+                <hr />
+                <h4 class="d-flex justify-content-between">
+                    <span>Total:</span>
+                    <span>$@Model.FinalTotal</span>
+                </h4>
+            </div>
+        </div>
+    </div>
+</div>
